@@ -1,6 +1,10 @@
+import FactoryMethod.Exemplo1.ConsoleGameFactory;
+import FactoryMethod.Exemplo1.MobileGameFactory;
 import Memento.Exemplo2.User;
 import Memento.Exemplo2.UserHistory;
+import State.Exemplo1.UserActiveState;
 import Strategy.Exemplo1.*;
+
 
 public class Program {
     public static void strategy() {
@@ -44,9 +48,36 @@ public class Program {
         user.showInfos();
     }
 
+    public static void state() {
+        System.out.println("Starting state...");
+
+        UserActiveState activeState = new UserActiveState();
+        State.Exemplo1.User user = new State.Exemplo1.User("Usuário", activeState);
+
+        user.ban();
+        user.ban();
+
+        user.unban();
+        user.unban();
+    }
+
+    public static void factoryMethod() {
+        System.out.println("Starting factory method...");
+
+        ConsoleGameFactory cgf = new ConsoleGameFactory();
+        cgf.showInfos();
+
+        MobileGameFactory mgf = new MobileGameFactory();
+        mgf.showInfos();
+    }
+
     public static void main(String[] args) {
         strategy();
         System.out.println("\n\n");
         memento();
+        System.out.println("\n\n");
+        state();
+        System.out.println("\n\n");
+        factoryMethod();
     }
 }
